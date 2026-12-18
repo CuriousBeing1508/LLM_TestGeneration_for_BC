@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 Script: execute_breaking_single_module.py
-Description: Breaking stage execution.
+Description: Breaking stage execution for SINGLE-MODULE projects only
              - Uses EXACT SAME transplant logic as PRE script
+             - Parallel test execution (4 tests per instance)
              - Detects compilation errors BEFORE execution
              - Auto container cleanup, resume capability
 Approach: javac + surefire:test
@@ -77,9 +78,6 @@ def compute_instance_level_summary(results, total_instances_in_dataset, skipped_
         "instances_with_breaking_change": with_breaking_change,
     }
 
-
-
-
 _args, _paths = parse_common_args(
     "BREAKING stage: execute carried-forward tests against the BREAKING (post-upgrade) codebase - single-module projects"
 )
@@ -92,7 +90,6 @@ MULTI_MODULE_LIST = _paths["multi_module_list"]
 ABC_ROOT = _paths["abc_root"]
 LOG_DIR_BATCH_BRE = _paths["log_dir_bre"]
 LOG_DIR_BATCH_BRE.mkdir(parents=True, exist_ok=True)
-
 
 pkg_info = parse_package_summary(SUMMARY_PATH)
 results = {}
@@ -168,6 +165,18 @@ def run_single_module_test(image_tag: str, custom_id: str, test_root: str,
                             package_decl: str, java_file: str, txt_path: Path):
     """
     Execute a test file on BREAKING stage.
+    EXACT SAME transplant logic as PRE script execute_compiled_test function.
+    
+    Args:
+        image_tag: Docker image for breaking stage
+        custom_id: Instance ID (e.g., BBC04)
+        test_root: Test root path (e.g., /recheck/src/test/java)
+        package_decl: REAL package WITHOUT LLMTest (e.g., de.retest.recheck)
+        java_file: Java filename (e.g., BBC04U3Test.java)
+        txt_path: Path to source .txt file
+    
+    Returns:
+        (success, err_info, log_path, result_type)
     """
     # Create minimal temp directory for THIS test only (SAME as PRE)
     temp_dir = Path(f"/tmp/breaking_single_{custom_id}_{java_file.replace('.java', '')}")
@@ -329,7 +338,7 @@ def run_single_module_test(image_tag: str, custom_id: str, test_root: str,
                     success = False
                     result_type = "test_failure_breaking_change"
                     failure_reason = "Could not parse test results"
-                    log_lines.append(" Could not parse test results")
+                    log_lines.append("Could not parse test results")
                     
             # STEP 3: Test did NOT execute - check BUILD status
             elif "BUILD SUCCESS" in stdout and proc.returncode == 0:
@@ -337,7 +346,7 @@ def run_single_module_test(image_tag: str, custom_id: str, test_root: str,
                 success = False  # Mark as failure (so it goes to failed list)
                 result_type = "transplant_issue"
                 failure_reason = "Test did not execute despite BUILD SUCCESS"
-                log_lines.append(" TRANSPLANT ISSUE - BUILD SUCCESS but test did not execute")
+                log_lines.append("TRANSPLANT ISSUE - BUILD SUCCESS but test did not execute")
                 log_lines.append("[INFO] Not counted as breaking change")
                 
             else:
@@ -349,7 +358,7 @@ def run_single_module_test(image_tag: str, custom_id: str, test_root: str,
                 log_lines.append("[INFO] Build failed before test could run")
                     
         except subprocess.TimeoutExpired:
-            log_lines.append("[ERROR]  Timeout (600s) - Force killing container")
+            log_lines.append("[ERROR] Timeout (600s) - Force killing container")
             try:
                 subprocess.run(["docker", "kill", container_name], capture_output=True, timeout=10)
                 subprocess.run(["docker", "rm", "-f", container_name], capture_output=True, timeout=10)
@@ -360,7 +369,7 @@ def run_single_module_test(image_tag: str, custom_id: str, test_root: str,
             failure_reason = "Timeout - execution exceeded 600 seconds"
             success = False
         except Exception as e:
-            log_lines.append(f"[EXCEPTION]  {e}")
+            log_lines.append(f"[EXCEPTION] ✗ {e}")
             import traceback
             log_lines.append(traceback.format_exc())
             try:
@@ -416,7 +425,8 @@ def main():
     MAX_WORKERS = 4
 
     safe_print(f"\n{'='*80}")
-    
+    safe_print(f"Breaking Stage - SINGLE-MODULE ONLY (PARALLEL EXECUTION)")
+    safe_print(f"Transplant Logic: EXACT SAME as PRE script")
     safe_print(f"Approach: javac + surefire:test")
     safe_print(f"Timeout: 600 seconds (10 minutes) per test")
     safe_print(f"ID Range: {START_ID} to {END_ID}")
@@ -462,7 +472,7 @@ def main():
                             build_failure_count += 1
                         elif rt == "timeout":
                             timeout_count += 1
-            
+
             safe_print(f"[RESUME] Pass={success_count}, Fail={failure_count}")
             safe_print(f"  - Compilation Errors: {compilation_error_count}")
             safe_print(f"  - Test Failures (Breaking): {test_failure_count}")
@@ -583,22 +593,22 @@ def main():
                                     }
                                     
                                     if result_type == "compilation_error":
-                                        safe_print(f"   {java_file}...  COMPILATION ERROR")
+                                        safe_print(f"  → {java_file}...  COMPILATION ERROR")
                                         compilation_error_count += 1
                                     elif result_type == "test_failure_breaking_change":
-                                        safe_print(f"   {java_file}...  BREAKING CHANGE")
+                                        safe_print(f"  → {java_file}...  BREAKING CHANGE")
                                         test_failure_count += 1
                                     elif result_type == "transplant_issue":
-                                        safe_print(f"   {java_file}... TRANSPLANT ISSUE")
+                                        safe_print(f"  → {java_file}...  TRANSPLANT ISSUE")
                                         transplant_issue_count += 1
                                     elif result_type == "build_failure_without_test_execution":
-                                        safe_print(f"   {java_file}...  BUILD FAILURE")
+                                        safe_print(f"  → {java_file}...  BUILD FAILURE")
                                         build_failure_count += 1
                                     elif result_type == "timeout":
-                                        safe_print(f"   {java_file}...  TIMEOUT")
+                                        safe_print(f"  → {java_file}...  TIMEOUT")
                                         timeout_count += 1
                                     else:
-                                        safe_print(f"   {java_file}... FAILED")
+                                        safe_print(f"  → {java_file}...  FAILED")
                                     
                                     failure_count += 1
                                     per_test_status["failed"].append(failure_entry)
@@ -631,13 +641,13 @@ def main():
                                                             if isinstance(f, dict) and f.get("result_type") == "test_failure_breaking_change"),
                         "build_failures": sum(1 for f in per_test_status["failed"] 
                                              if isinstance(f, dict) and f.get("result_type") == "build_failure_without_test_execution"),
-                        "transplant_issues": sum(1 for f in per_test_status["failed"] 
+                        "transplant_issues": sum(1 for f in per_test_status["failed"]
                                                 if isinstance(f, dict) and f.get("result_type") == "transplant_issue"),
-                        "timeouts": sum(1 for f in per_test_status["failed"] 
+                        "timeouts": sum(1 for f in per_test_status["failed"]
                                                 if isinstance(f, dict) and f.get("result_type") == "timeout")
                     }
                 }
-                
+
                 processed_count += 1
 
                 BREAKING_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -687,7 +697,7 @@ def main():
         safe_print(f"[CLEANUP] Done\n")
 
     safe_print(f"\n{'='*80}")
-    safe_print(f" COMPLETE - SINGLE-MODULE")
+    safe_print(f"COMPLETE - SINGLE-MODULE")
     safe_print(f"")
     tf_summary = build_test_file_summary(
         success_count, failure_count, compilation_error_count,

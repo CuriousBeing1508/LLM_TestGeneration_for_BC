@@ -2,6 +2,8 @@
 """
 Script: execute_breaking_multi_module.py
 Description: Breaking stage execution for MULTI-MODULE projects only
+             - Uses EXACT SAME transplant logic as single-module script
+             - Parallel test execution (4 tests per instance)
              - Detects compilation errors BEFORE execution
              - Auto container cleanup, resume capability
 Approach: Maven reactor with failure ignore
@@ -338,7 +340,7 @@ def run_multi_module_test(image_tag: str, custom_id: str, java_file: str,
                 success = False  # Mark as failure (so it goes to failed list)
                 result_type = "transplant_issue"
                 failure_reason = "Test did not execute despite BUILD SUCCESS"
-                log_lines.append(" TRANSPLANT ISSUE - BUILD SUCCESS but test did not execute")
+                log_lines.append("[⚠] TRANSPLANT ISSUE - BUILD SUCCESS but test did not execute")
                 log_lines.append("[INFO] Not counted as breaking change")
                 
             else:
@@ -346,17 +348,17 @@ def run_multi_module_test(image_tag: str, custom_id: str, java_file: str,
                 success = False
                 result_type = "build_failure_without_test_execution"
                 failure_reason = "BUILD FAILURE - Test could not execute"
-                log_lines.append(" BUILD FAILURE - Test did not execute")
+                log_lines.append("[✗] BUILD FAILURE - Test did not execute")
                 log_lines.append("[INFO] Build failed before test could run")
                 
         except subprocess.TimeoutExpired:
-            log_lines.append("[ERROR]  Timeout (600s) - Force killing container")
+            log_lines.append("[ERROR] ✗ Timeout (600s) - Force killing container")
             try:
                 subprocess.run(["docker", "kill", container_name], capture_output=True, timeout=10)
                 subprocess.run(["docker", "rm", "-f", container_name], capture_output=True, timeout=10)
-                log_lines.append(f"[CLEANUP]  Killed and removed container: {container_name}")
+                log_lines.append(f"[CLEANUP] ✓ Killed and removed container: {container_name}")
             except Exception as cleanup_err:
-                log_lines.append(f"[CLEANUP]  Failed to cleanup container: {cleanup_err}")
+                log_lines.append(f"[CLEANUP] ✗ Failed to cleanup container: {cleanup_err}")
             result_type = "timeout"
             failure_reason = "Timeout - execution exceeded 600 seconds"
             success = False
@@ -366,9 +368,9 @@ def run_multi_module_test(image_tag: str, custom_id: str, java_file: str,
             log_lines.append(traceback.format_exc())
             try:
                 subprocess.run(["docker", "rm", "-f", container_name], capture_output=True, timeout=10)
-                log_lines.append(f"[CLEANUP]  Removed container after exception: {container_name}")
+                log_lines.append(f"[CLEANUP] ✓ Removed container after exception: {container_name}")
             except Exception as cleanup_err:
-                log_lines.append(f"[CLEANUP]  Failed to cleanup container: {cleanup_err}")
+                log_lines.append(f"[CLEANUP] ✗ Failed to cleanup container: {cleanup_err}")
             result_type = "build_failure_without_test_execution"
             failure_reason = f"Exception: {str(e)}"
             success = False
@@ -562,7 +564,7 @@ def main():
                             
                             with results_lock:
                                 if success:
-                                    safe_print(f"  → {java_file}...  PASS")
+                                    safe_print(f"  → {java_file}... ✓ PASS")
                                     success_count += 1
                                     per_test_status["passed"].append(java_file)
                                 else:
@@ -575,13 +577,13 @@ def main():
                                     }
                                     
                                     if result_type == "compilation_error":
-                                        safe_print(f"  → {java_file}...  COMPILATION ERROR")
+                                        safe_print(f"  → {java_file}... ✗ COMPILATION ERROR")
                                         compilation_error_count += 1
                                     elif result_type == "test_failure_breaking_change":
-                                        safe_print(f"  → {java_file}...  BREAKING CHANGE")
+                                        safe_print(f"  → {java_file}... ✗ BREAKING CHANGE")
                                         test_failure_count += 1
                                     elif result_type == "transplant_issue":
-                                        safe_print(f"  → {java_file}...  TRANSPLANT ISSUE")
+                                        safe_print(f"  → {java_file}... ⚠ TRANSPLANT ISSUE")
                                         transplant_issue_count += 1
                                     elif result_type == "build_failure_without_test_execution":
                                         safe_print(f"  → {java_file}... ✗ BUILD FAILURE")
@@ -590,7 +592,7 @@ def main():
                                         safe_print(f"  → {java_file}... ⏱ TIMEOUT")
                                         timeout_count += 1
                                     else:
-                                        safe_print(f"  → {java_file}...  FAILED")
+                                        safe_print(f"  → {java_file}... ✗ FAILED")
                                     
                                     failure_count += 1
                                     per_test_status["failed"].append(failure_entry)
@@ -598,7 +600,7 @@ def main():
                         except Exception as exc:
                             java_file = task[2]
                             with results_lock:
-                                safe_print(f"  → {java_file}...  EXCEPTION: {exc}")
+                                safe_print(f"  → {java_file}... ✗ EXCEPTION: {exc}")
                                 failure_count += 1
                                 build_failure_count += 1
                                 per_test_status["failed"].append({
@@ -689,7 +691,7 @@ def main():
         safe_print(f"[CLEANUP] Done\n")
 
     safe_print(f"\n{'='*80}")
-    safe_print(f" COMPLETE - MULTI-MODULE")
+    safe_print(f"✓ COMPLETE - MULTI-MODULE")
     safe_print(f"Processed: {processed_count}")
     safe_print(f"Pass: {success_count}")
     safe_print(f"Fail: {failure_count}")

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the BreakGuard-Minimal pipeline (all 5 phases) for the gpt4o model.
+# Run the BreakGuard-Class pipeline (all 5 phases) for the gpt4o model.
 #
 # Usage:
 #   ./run_gpt4o.sh <DATA_ROOT> [extra run_experiment.py args...]

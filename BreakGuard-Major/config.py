@@ -1,8 +1,8 @@
-"""Path resolution for the BreakGuard-Minimal execution pipeline.
+"""Path resolution for the BreakGuard-Class execution pipeline.
 
 Two things differ between the BreakGuard-Minimal / -Method / -Class
 packages: LLM_OUTPUT_SUBDIR (which FilteredDataset subfolder holds the
-already-generated LLM test outputs for Minimal-context) and
+already-generated LLM test outputs for Class-context) and
 CONTEXT_BATCH_DIRNAME (the results folder name for this context).
 
 Results and logs are NOT written inside this package - per-instance logs
@@ -16,13 +16,13 @@ original experiment's results on the same drive.
 """
 from pathlib import Path
 
-LLM_OUTPUT_SUBDIR = "Exp3LLMOutput"
-CONTEXT_BATCH_DIRNAME = "Exp3BatchResults"
+LLM_OUTPUT_SUBDIR = "Exp7LLMOutput"
+CONTEXT_BATCH_DIRNAME = "Exp7BatchResults"
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
 CONFIG_DIR = PACKAGE_ROOT / "data" / "ConfigFiles"
 
-# --model key -> (folder name under <data_root>/FilteredDataset/Exp3LLMOutput/,
+# --model key -> (folder name under <data_root>/FilteredDataset/Exp7LLMOutput/,
 #                 folder name under <results_root>/<namespace>/)
 MODELS = {
     "gpt4o": "GPT4o",

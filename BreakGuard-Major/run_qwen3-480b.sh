@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the BreakGuard-Minimal pipeline (all 5 phases) for the qwen3-480b model.
+# Run the BreakGuard-Class pipeline (all 5 phases) for the qwen3-480b model.
 #
 # Usage:
 #   ./run_qwen3-480b.sh <DATA_ROOT> [extra run_experiment.py args...]

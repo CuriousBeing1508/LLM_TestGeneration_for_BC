@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the BreakGuard-Minimal pipeline (all 5 phases) for the gpt-oss-120b model.
+# Run the BreakGuard-Class pipeline (all 5 phases) for the gpt-oss-120b model.
 #
 # Usage:
 #   ./run_gpt-oss-120b.sh <DATA_ROOT> [extra run_experiment.py args...]

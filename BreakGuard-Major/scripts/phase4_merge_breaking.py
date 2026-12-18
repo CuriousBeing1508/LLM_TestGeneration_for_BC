@@ -120,7 +120,6 @@ def main():
     print(f"[INFO] Combined instances:      {len(combined_results)}")
     print(f"\nOVERALL: pass={test_file_summary['total_pass']}  fail={test_file_summary['total_fail']}")
     print(f"  breaking changes detected (test_failures_breaking_change): {test_file_summary['test_failures_breaking_change']}")
-    print(f"  transplant_issues: {test_file_summary['transplant_issues']}")
     print(f"\nOUTPUT: {FINAL_OUTPUT}")
 
 

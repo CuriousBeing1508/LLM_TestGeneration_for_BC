@@ -3,7 +3,7 @@
 Script: compile_phase_pre.py
 Description: Phase 1 - Compile all LLM-generated test files for PRE stage
              Uses Docker to compile tests, tracking which files compile successfully.
-             Features: Incremental saving, resume from where stopped.
+             Features: Incremental saving, resume from where stopped, smart skipping.
              Dynamic worker allocation based on instance size.
 """
 
@@ -53,13 +53,11 @@ def get_optimal_workers(num_tests, max_workers=8):
         Optimal number of workers (2, 4, or 8)
     """
     if num_tests <= 2:
-        return 2  # 1-2 tests: use 2 workers
+        return 2  # 1-2 test filess: use 2 workers
     elif num_tests <= 4:
-        return 4  # 3-4 tests: use 4 workers
+        return 4  # 3-4 tests files: use 4 workers
     else:
-        return max_workers  # 5+ tests: use max workers (8)
-
-
+        return max_workers  # 5+ tests files: use max workers (8)
 
 _args, _paths = parse_common_args(
     "PRE Phase 1: compile LLM-generated tests against the PRE (pre-upgrade) codebase"
@@ -229,7 +227,7 @@ def compile_test_in_docker(image_tag: str, custom_id: str, test_root: str,
     3. Fix package declaration and class name
     4. Create temp directory with LLMTest organizer folder
     5. Write Java file in correct package structure
-    6. Mount to Docker and compile
+    6. Mount to Docker and compile (skip PMD/CheckStyle)
     7. Show full Maven output in console
     8. Cleanup temp directory
     
@@ -294,7 +292,12 @@ def compile_test_in_docker(image_tag: str, custom_id: str, test_root: str,
         
         # NOTE: uses `mvn test-compile` (a normal Maven lifecycle phase) instead of a
         # standalone `javac` call with a manually-assembled classpath. Manually
-        
+        # resolving the classpath via a separate `mvn dependency:build-classpath`
+        # invocation was fragile - if that step failed for any reason the classpath
+        # silently became empty and javac failed with misleading "package X does not
+        # exist" errors. `test-compile` reuses Maven's own dependency resolution
+        # (the same mechanism `mvn test` always uses), and since the read-only mount
+        # replaces test_root with only this one file, it isolates to just this file.
         compile_cmd = (
             f"cd {project_root} && "
             f"mvn test-compile "
@@ -327,7 +330,7 @@ def compile_test_in_docker(image_tag: str, custom_id: str, test_root: str,
         
         log_lines = [
             "="*80,
-            f"PHASE 1: COMPILATION  {java_file} for {custom_id}",
+            f"PHASE 1: COMPILATION - {java_file} for {custom_id}",
             f"Container: {container_name}",
             "="*80,
             f"Image: {image_tag}",
@@ -371,7 +374,7 @@ def compile_test_in_docker(image_tag: str, custom_id: str, test_root: str,
                 "cannot find symbol" in combined or
                 "package" in combined and "does not exist" in combined
             )
-            
+
             if has_compilation_error:
                 log_lines.append("[RESULT]  Compilation FAILED")
                 safe_print("[RESULT]  Compilation FAILED")
@@ -669,7 +672,7 @@ def main():
     total_tests_compiled = sum(v["tests_in_compiled_files"] for v in test_counts.values())
 
     safe_print(f"\n{'='*80}")
-    safe_print(f" PHASE 1 COMPLETE: COMPILATION WITH DYNAMIC WORKERS")
+    safe_print(f"✓ PHASE 1 COMPLETE: COMPILATION WITH DYNAMIC WORKERS")
     safe_print(f"")
     safe_print(f"INSTANCES:")
     safe_print(f"  Total processed: {len(processed_instances)}")

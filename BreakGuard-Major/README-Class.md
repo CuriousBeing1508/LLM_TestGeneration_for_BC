@@ -1,7 +1,7 @@
-# BreakGuard-Minimal
+# BreakGuard-Class
 
 Execution pipeline for the BreakGuard breaking-change experiments with
-the MINIMAL prompting context (the LLM was given the smallest amount of additional surrounding-code context when generating each test).
+the CLASS prompting context (the LLM was given the whole enclosing class as additional context when generating each test).
 
 NOTE: This package starts at the **execution** step of the study. It assumes the
 earlier steps - static analysis of each BUMP instance, prompt construction,
@@ -48,7 +48,7 @@ Point `--data-root` (or the `DATA_ROOT` env var) at a folder shaped like:
 ```
 <DATA_ROOT>/
   FilteredDataset/
-    Exp3LLMOutput/
+    Exp7LLMOutput/
       GPT4o/                 <custom_id>/*.txt (or *_prompt.txt) LLM outputs
       Qwen3_480b_cloud/      <custom_id>/*.txt
       GPT_OSS_120b/          <custom_id>/*.txt
@@ -100,19 +100,15 @@ python scripts/phase1_compile_pre.py --model gpt4o --data-root <Path to the data
 
 `--model` accepts `gpt4o`, `qwen3-480b`, or `gpt-oss-120b`.
 
-By default, results/logs are written back under `--data-root`. To put them
-somewhere else (e.g. a drive with more free space than where the input
-data lives), pass `--results-root` separately:
+By default, results/logs are written back under `--data-root`. To put them somewhere else (e.g. a drive with more free space than where the input data lives), pass `--results-root` separately:
 
 
 ## Output layout: results and logs live on DATA_ROOT, not in this package
 
-Per-instance Docker logs are large (hundreds of MB per model/context), so
-nothing under `results/` or `logs/` is written inside this git-tracked
-package. Instead, everything for a given model lands under:
+Per-instance Docker logs are large (hundreds of MB per model/context), so nothing under `results/` or `logs/` is written inside this git-tracked package. Instead, everything for a given model lands under:
 
 ```
-<results-root>/<results-namespace>/<ModelResults>/Exp3BatchResults/
+<results-root>/<results-namespace>/<ModelResults>/Exp7BatchResults/
   pre/
     compile_results_pre.json
     execute_results_pre.json
