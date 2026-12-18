@@ -1,0 +1,10 @@
+model,context_variant,detected_bcs,unique_clients,unique_libraries,unique_library_categories,library_categories
+GPT-4o,Class,27,11,7,5,HTTP Clients|JSON Libraries|Logging API|Maven Plugins|Parser generation
+GPT-4o,Method,13,6,4,3,JSON Libraries|Logging API|Maven Plugins
+GPT-4o,Minimal,17,9,6,5,HTTP Clients|JSON Libraries|Logging API|Other Utilities|Parser generation
+GPTOSS-120b,Class,10,4,4,3,HTTP Clients|JSON Libraries|Logging API
+GPTOSS-120b,Method,8,2,2,1,Logging API
+GPTOSS-120b,Minimal,4,3,3,2,Logging API|Parser generation
+Qwen-480B,Class,20,10,6,4,HTTP Clients|JSON Libraries|Logging API|Parser generation
+Qwen-480B,Method,20,9,7,4,HTTP Clients|JSON Libraries|Logging API|Parser generation
+Qwen-480B,Minimal,18,11,8,6,Application framework|HTTP Clients|JSON Libraries|Logging API|Maven Plugins|Parser generation

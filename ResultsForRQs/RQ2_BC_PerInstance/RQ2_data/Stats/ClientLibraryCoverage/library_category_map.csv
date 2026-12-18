@@ -1,0 +1,25 @@
+dependencyArtifactID,maven_category,library_category
+antlr4-runtime,Parser Generator,Parser generation
+dss-pades-pdfbox,PDF Utilities,Other Utilities
+google-extensions,Http Clients,HTTP Clients
+h2,Database,Other Utilities
+httpclient,Http Clients,HTTP Clients
+jackson-core,JSON Libraries,JSON Libraries
+jackson-databind,JSON Libraries,JSON Libraries
+jackson-dataformat-cbor,JSON Libraries,JSON Libraries
+jetty-server,Web Servers,Web server / Servlet
+json,JSON Libraries,JSON Libraries
+json-smart,JSON Libraries,JSON Libraries
+jsoup,Parser Library,Other Utilities
+log4j-api,Logging API,Logging API
+log4j-core,Logging API,Logging API
+mockito-core,Mocking,Mocking library
+org.eclipse.persistence.moxy,Data Binding,Other Utilities
+plexus-io,Maven Plugins,Maven Plugins
+plexus-utils,Maven Plugins,Maven Plugins
+slf4j-api,Logging API,Logging API
+spring-tx,Application Framework,Application framework
+spring-webmvc,Application Framework,Application framework
+sshd-common,SSH Libraries,Other Utilities
+versions-maven-plugin,Maven Plugins,Maven Plugins
+xstream,XML Processing,Other Utilities

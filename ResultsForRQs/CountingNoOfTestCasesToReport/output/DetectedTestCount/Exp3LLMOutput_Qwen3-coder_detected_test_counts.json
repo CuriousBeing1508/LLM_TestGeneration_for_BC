@@ -1,0 +1,625 @@
+[
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC01",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC02",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC03",
+    "DetectedTestFileCount": 1,
+    "DetectedBCTestCount": 3
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC04",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC05",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC06",
+    "DetectedTestFileCount": 80,
+    "DetectedBCTestCount": 82
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC07",
+    "DetectedTestFileCount": 6,
+    "DetectedBCTestCount": 6
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC10",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC101",
+    "DetectedTestFileCount": 1,
+    "DetectedBCTestCount": 1
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC103",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC104",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC106",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC107",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC111",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC115",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC118",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC119",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC121",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC123",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC124",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC131",
+    "DetectedTestFileCount": 1,
+    "DetectedBCTestCount": 1
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC132",
+    "DetectedTestFileCount": 96,
+    "DetectedBCTestCount": 104
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC135",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC136",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC137",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC143",
+    "DetectedTestFileCount": 1,
+    "DetectedBCTestCount": 1
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC144",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC145",
+    "DetectedTestFileCount": 2,
+    "DetectedBCTestCount": 2
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC146",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC147",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC148",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC150",
+    "DetectedTestFileCount": 2,
+    "DetectedBCTestCount": 2
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC153",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC155",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC158",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC16",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC162",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC165",
+    "DetectedTestFileCount": 91,
+    "DetectedBCTestCount": 98
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC167",
+    "DetectedTestFileCount": 1,
+    "DetectedBCTestCount": 1
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC168",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC17",
+    "DetectedTestFileCount": 77,
+    "DetectedBCTestCount": 78
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC170",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC178",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC179",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC182",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC184",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC186",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC187",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC22",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC24",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC26",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC27",
+    "DetectedTestFileCount": 1,
+    "DetectedBCTestCount": 5
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC31",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC33",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC35",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC36",
+    "DetectedTestFileCount": 69,
+    "DetectedBCTestCount": 70
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC41",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC42",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC44",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC45",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC48",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC49",
+    "DetectedTestFileCount": 86,
+    "DetectedBCTestCount": 90
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC50",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC51",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC52",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC53",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC54",
+    "DetectedTestFileCount": 1,
+    "DetectedBCTestCount": 1
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC55",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC56",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC59",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC60",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC63",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC64",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC66",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC70",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC72",
+    "DetectedTestFileCount": 75,
+    "DetectedBCTestCount": 84
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC73",
+    "DetectedTestFileCount": 82,
+    "DetectedBCTestCount": 88
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC74",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC78",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC79",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC80",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC81",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC82",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC83",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC88",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC94",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC97",
+    "DetectedTestFileCount": 0,
+    "DetectedBCTestCount": 0
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC98",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  },
+  {
+    "Model": "Qwen3-coder",
+    "Context": "Minimal",
+    "Instance": "BBC99",
+    "DetectedTestFileCount": "NOT_VALID",
+    "DetectedBCTestCount": "NOT_VALID"
+  }
+]

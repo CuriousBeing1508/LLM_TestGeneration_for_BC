@@ -1,0 +1,11 @@
+Library category,Instances,GPT-4o_Minimal,GPT-4o_Method,GPT-4o_Class,Qwen3-coder_Minimal,Qwen3-coder_Method,Qwen3-coder_Class,GPT-OSS_Minimal,GPT-OSS_Method,GPT-OSS_Class
+JSON Libraries,27,5,4,8,3,5,7,0,0,1
+Logging API,26,9,8,16,11,13,11,3,8,8
+Application framework,9,0,0,0,1,0,0,0,0,0
+Web server / Servlet,6,0,0,0,0,0,0,0,0,0
+Parser generation,6,1,0,1,1,1,1,1,0,0
+Other Utilities,6,1,0,0,0,0,0,0,0,0
+Mocking library,4,0,0,0,0,0,0,0,0,0
+Maven Plugins,3,0,1,1,1,0,0,0,0,0
+HTTP Clients,2,1,0,1,1,1,1,0,0,1
+Total,89,17,13,27,18,20,20,4,8,10

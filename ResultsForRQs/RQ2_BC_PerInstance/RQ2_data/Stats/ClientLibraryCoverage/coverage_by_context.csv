@@ -1,0 +1,4 @@
+context_variant,detected_bcs,unique_clients,unique_libraries,unique_library_categories,library_categories
+Class,28,11,7,5,HTTP Clients|JSON Libraries|Logging API|Maven Plugins|Parser generation
+Method,21,10,8,5,HTTP Clients|JSON Libraries|Logging API|Maven Plugins|Parser generation
+Minimal,23,13,9,7,Application framework|HTTP Clients|JSON Libraries|Logging API|Maven Plugins|Other Utilities|Parser generation
